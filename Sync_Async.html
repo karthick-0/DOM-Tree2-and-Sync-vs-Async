@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sync vs Async</title>
+</head>
+<body>
+
+  <h2>JavaScript Execution </h2>
+
+  <button onclick="runDemo()">Click to Run the Script</button>
+
+  <p id="output"></p>
+  <p id="timeoutMsg"></p>
+  <p id="counter"></p>
+  <p id="counterResult"></p>
+
+  <script>
+    function runDemo() {
+      let out = document.getElementById("output");
+
+      // 1. Synchronous execution
+      out.innerHTML += "Step 1 (Synchronous)<br>";
+      out.innerHTML += "Step 2 (Synchronous)<br>";
+
+      // 2. Asynchronous execution (setTimeout)
+      setTimeout(function() {
+        document.getElementById("timeoutMsg").innerText =
+          "This message appears after 2 seconds";
+      }, 2000);
+
+      out.innerHTML += "Step 3 (After setTimeout call)<br>";
+
+      // 3. Counter using setInterval
+      let count = 0;
+      let counterDisplay = document.getElementById("counter");
+      let counterResult = document.getElementById("counterResult");
+
+      let interval = setInterval(function() {
+        count++;
+        counterDisplay.innerText = "Counter: " + count;
+        
+
+        // Stop after 5 counts
+        if (count === 5) {
+            counterResult.innerText = "The Counter has stopped!";
+            clearInterval(interval);
+        }
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Events</title>
+</head>
+<body>
+
+  <h2>Event Handling </h2>
+
+  <!-- 1. Button click event -->
+  <button onclick="handleClick()">Click Me</button>
+  <p id="clickResult"></p>
+
+  <hr>
+
+  <!-- 2. Show input value while typing -->
+  <input type="text" id="liveInput" placeholder="Type something...">
+  <p>Typing: <span id="output"></span></p>
+
+  <hr>
+
+  <!-- 3. Form submit event -->
+  <form id="myForm">
+    <input type="text" id="name" placeholder="Enter your name">
+    <button type="submit">Submit</button>
+  </form>
+  <p id="formResult"></p>
+
+  <hr>
+
+  <!-- 4. Add event listener to a button -->
+  <button id="listenerBtn">Click using addEventListener</button>
+  <p id="listenerResult"></p>
+
+  <script>
+    // 1. Button click event (onclick)
+    function handleClick() {
+      document.getElementById("clickResult").innerText = "Button was clicked!";
+    }
+
+    // 2. Show input value while typing
+    let input = document.getElementById("liveInput");
+    input.addEventListener("input", function() {
+      document.getElementById("output").innerText = input.value;
+    });
+
+    // 3. Handle form submit event
+    let form = document.getElementById("myForm");
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); // prevent page reload
+      let name = document.getElementById("name").value;
+      document.getElementById("formResult").innerText = "Hello, " + name;
+    });
+
+    // 4. Add event listener to a button
+    let btn = document.getElementById("listenerBtn");
+    btn.addEventListener("click", function() {
+      document.getElementById("listenerResult").innerText = "EventListener button clicked!";
+    });
+  </script>
+
+</body>
+</html>
